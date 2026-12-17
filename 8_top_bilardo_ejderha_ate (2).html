@@ -1,0 +1,1979 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>8 Top Bilardo - Ejderha & Ateş</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Inter Font -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            user-select: none;
+            -webkit-user-select: none;
+            touch-action: none;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: radial-gradient(circle at 50% 15%, #3d0c06 0%, #1c0503 45%, #0c0201 100%);
+            color: #fff7ed;
+            margin: 0;
+            padding: 0;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Arka Plan Yükselen Köz Canvas'ı */
+        #bgCanvas {
+            position: fixed;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* Kırmızı-Turuncu Liquid Glass Paneller */
+        .liquid-panel {
+            background: linear-gradient(135deg, rgba(220, 38, 38, 0.22), rgba(234, 88, 12, 0.14), rgba(124, 18, 6, 0.28));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(251, 146, 60, 0.42);
+            box-shadow:
+                0 12px 36px rgba(0, 0, 0, 0.55),
+                inset 0 1px 1px rgba(255, 237, 213, 0.45),
+                inset 0 -1px 2px rgba(234, 88, 12, 0.35),
+                0 0 24px rgba(234, 88, 12, 0.22);
+            position: relative;
+            overflow: hidden;
+            z-index: 10;
+        }
+
+        .liquid-panel::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 60%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 237, 213, 0.14), transparent);
+            transform: skewX(-22deg);
+            animation: panelShimmer 6.5s ease-in-out infinite;
+            pointer-events: none;
+        }
+
+        @keyframes panelShimmer {
+            0% { left: -80%; }
+            45%, 100% { left: 140%; }
+        }
+
+        /* Kırmızı-Turuncu Liquid Glass Butonlar */
+        .btn-liquid {
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(145deg, rgba(239, 68, 68, 0.42), rgba(249, 115, 22, 0.32));
+            backdrop-filter: blur(18px);
+            -webkit-backdrop-filter: blur(18px);
+            border: 1px solid rgba(253, 186, 116, 0.55);
+            color: #fff7ed;
+            box-shadow:
+                0 6px 20px rgba(220, 38, 38, 0.35),
+                inset 0 1px 2px rgba(255, 255, 255, 0.55),
+                inset 0 -2px 6px rgba(154, 52, 18, 0.45);
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, filter 0.25s ease;
+        }
+
+        .btn-liquid::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -80%;
+            width: 55%;
+            height: 200%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.38), transparent);
+            transform: rotate(25deg);
+            animation: btnShimmer 4s infinite;
+            pointer-events: none;
+        }
+
+        @keyframes btnShimmer {
+            0% { left: -90%; }
+            50%, 100% { left: 160%; }
+        }
+
+        .btn-liquid:hover {
+            transform: translateY(-2px) scale(1.04);
+            box-shadow:
+                0 10px 28px rgba(249, 115, 22, 0.58),
+                0 0 18px rgba(239, 68, 68, 0.55),
+                inset 0 1px 3px rgba(255, 255, 255, 0.75);
+            filter: brightness(1.12);
+        }
+
+        .btn-liquid:active {
+            transform: scale(0.95);
+        }
+
+        /* Daha Eğimli, Parlak Turuncu Ateş Masası Çerçevesi */
+        .table-container {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 960px;
+            aspect-ratio: 2 / 1;
+            padding: 24px;
+            background: linear-gradient(145deg, #ff7b1c 0%, #ea580c 30%, #c2410c 68%, #ff6a00 100%);
+            border-radius: 54px; /* Çok daha eğimli ve yuvarlatılmış dış kenarlar */
+            border: 3px solid rgba(254, 215, 170, 0.7);
+            box-shadow:
+                0 0 42px rgba(249, 115, 22, 0.65),
+                0 0 90px rgba(220, 38, 38, 0.42),
+                0 30px 60px -10px rgba(0, 0, 0, 0.85),
+                inset 0 4px 14px rgba(255, 237, 213, 0.65),
+                inset 0 -8px 20px rgba(124, 45, 18, 0.85);
+            animation: tableAura 3.2s ease-in-out infinite alternate;
+        }
+
+        @keyframes tableAura {
+            0% {
+                box-shadow:
+                    0 0 36px rgba(249, 115, 22, 0.55),
+                    0 0 75px rgba(220, 38, 38, 0.36),
+                    0 30px 60px -10px rgba(0, 0, 0, 0.85),
+                    inset 0 4px 14px rgba(255, 237, 213, 0.6),
+                    inset 0 -8px 20px rgba(124, 45, 18, 0.85);
+            }
+            100% {
+                box-shadow:
+                    0 0 56px rgba(251, 146, 60, 0.85),
+                    0 0 115px rgba(239, 68, 68, 0.62),
+                    0 30px 60px -10px rgba(0, 0, 0, 0.85),
+                    inset 0 4px 18px rgba(255, 247, 237, 0.82),
+                    inset 0 -8px 22px rgba(154, 52, 18, 0.9);
+            }
+        }
+
+        @media (max-width: 640px) {
+            .table-container {
+                padding: 13px;
+                border-radius: 34px;
+            }
+        }
+
+        #poolCanvas {
+            display: block;
+            width: 100%;
+            height: 100%;
+            border-radius: 36px; /* İç çuha köşeleri de eğimli */
+            cursor: crosshair;
+            box-shadow:
+                inset 0 0 36px rgba(0, 0, 0, 0.72),
+                0 0 16px rgba(251, 146, 60, 0.45);
+        }
+
+        @media (max-width: 640px) {
+            #poolCanvas {
+                border-radius: 22px;
+            }
+        }
+
+        /* Alevli Sıvı Enerji Güç Barı */
+        #powerBarFill {
+            background: linear-gradient(90deg, #dc2626 0%, #f97316 45%, #facc15 85%, #fef08a 100%);
+            background-size: 200% 100%;
+            animation: fireBarFlow 1.2s linear infinite;
+            box-shadow: 0 0 16px rgba(249, 115, 22, 0.9);
+            transition: width 0.04s linear;
+        }
+
+        @keyframes fireBarFlow {
+            0% { background-position: 0% 50%; }
+            100% { background-position: 200% 50%; }
+        }
+
+        /* Bildirim Animasyonu */
+        .pop-in {
+            animation: popIn 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes popIn {
+            0% { opacity: 0; transform: translate(-50%, -10px) scale(0.85); }
+            100% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+        }
+
+        .modal-pop {
+            animation: modalPop 0.38s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+        @keyframes modalPop {
+            0% { opacity: 0; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1); }
+        }
+
+        /* Aktif Oyuncu Kartı Parlaması */
+        .player-active {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.42), rgba(249, 115, 22, 0.32));
+            border: 1px solid rgba(253, 186, 116, 0.8);
+            box-shadow: 0 0 18px rgba(249, 115, 22, 0.5), inset 0 1px 1px rgba(255, 255, 255, 0.45);
+        }
+
+        .player-inactive {
+            background: rgba(67, 20, 7, 0.32);
+            border: 1px solid rgba(251, 146, 60, 0.16);
+        }
+
+        /* Deliğe Giren Mini Bilardo Topu İkonları */
+        .mini-ball {
+            width: 18px;
+            height: 18px;
+            border-radius: 9999px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 8.5px;
+            font-weight: 900;
+            color: #0f172a;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.6), inset 0 -2px 3px rgba(0, 0, 0, 0.35), inset 0 2px 2px rgba(255, 255, 255, 0.65);
+            flex-shrink: 0;
+            animation: miniBallPop 0.42s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+        }
+
+        .mini-ball-num {
+            width: 9.5px;
+            height: 9.5px;
+            border-radius: 9999px;
+            background: #fffbeb;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            line-height: 1;
+            z-index: 2;
+        }
+
+        @keyframes miniBallPop {
+            0% { transform: scale(0) rotate(-180deg); opacity: 0; filter: brightness(2.2); }
+            65% { transform: scale(1.28) rotate(12deg); opacity: 1; filter: brightness(1.4); }
+            100% { transform: scale(1) rotate(0deg); opacity: 1; filter: brightness(1); }
+        }
+
+        /* Sol Alt Köşe Liquid Glass İmza Rozeti */
+        .credit-badge {
+            position: fixed;
+            left: 14px;
+            bottom: 12px;
+            z-index: 25;
+            pointer-events: none;
+            background: linear-gradient(135deg, rgba(69, 10, 10, 0.58), rgba(124, 18, 6, 0.42));
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(251, 146, 60, 0.4);
+            box-shadow:
+                0 6px 20px rgba(0, 0, 0, 0.45),
+                0 0 12px rgba(249, 115, 22, 0.2),
+                inset 0 1px 1px rgba(255, 237, 213, 0.25);
+            border-radius: 14px;
+            padding: 7px 11px;
+            max-width: min(320px, calc(100vw - 28px));
+            line-height: 1.28;
+        }
+
+        @media (max-width: 640px) {
+            .credit-badge {
+                left: 8px;
+                bottom: 6px;
+                padding: 5px 9px;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+<body class="p-3 sm:p-6">
+
+    <!-- Arka Plan Sürekli Yükselen Köz ve Kıvılcımlar -->
+    <canvas id="bgCanvas"></canvas>
+
+    <!-- Üst Liquid Glass Kontrol Çubuğu -->
+    <header class="liquid-panel w-full max-w-[960px] mb-3 sm:mb-4 flex flex-wrap items-center justify-between gap-2 rounded-3xl px-4 py-2.5">
+        
+        <!-- Sol: Oyuncu Sırası, Skorlar & Deliğe Giren Toplar -->
+        <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+            <!-- Oyuncu 1 -->
+            <div id="p1Card" class="flex flex-col gap-1 px-3 py-1.5 rounded-2xl player-active transition-all duration-300 min-w-[140px] max-w-[260px]">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047]" id="p1Dot"></span>
+                        <div class="flex flex-col leading-tight">
+                            <span class="text-xs font-bold text-orange-50">Oyuncu 1</span>
+                            <span id="p1Group" class="text-[10px] text-orange-200/80">Grup: Belirsiz</span>
+                        </div>
+                    </div>
+                    <span id="p1Score" class="ml-1 text-sm font-black text-amber-300">0</span>
+                </div>
+                <div id="p1Balls" class="flex flex-wrap items-center gap-1 min-h-[20px]">
+                    <span class="text-[9px] text-orange-200/45 italic">Henüz top yok</span>
+                </div>
+            </div>
+
+            <!-- Oyuncu 2 -->
+            <div id="p2Card" class="flex flex-col gap-1 px-3 py-1.5 rounded-2xl player-inactive transition-all duration-300 min-w-[140px] max-w-[260px]">
+                <div class="flex items-center justify-between gap-2">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2.5 h-2.5 rounded-full bg-orange-900" id="p2Dot"></span>
+                        <div class="flex flex-col leading-tight">
+                            <span class="text-xs font-bold text-orange-200/80" id="p2Name">Oyuncu 2</span>
+                            <span id="p2Group" class="text-[10px] text-orange-300/60">Grup: Belirsiz</span>
+                        </div>
+                    </div>
+                    <span id="p2Score" class="ml-1 text-sm font-black text-orange-300/70">0</span>
+                </div>
+                <div id="p2Balls" class="flex flex-wrap items-center gap-1 min-h-[20px]">
+                    <span class="text-[9px] text-orange-300/40 italic">Henüz top yok</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sağ: Liquid Glass Butonlar -->
+        <div class="flex items-center gap-2">
+            <button id="modeToggleBtn" class="btn-liquid text-xs font-bold px-3.5 py-1.5 rounded-2xl">
+                2 Oyunculu
+            </button>
+            <button id="soundToggleBtn" title="Sesi Aç/Kapat" class="btn-liquid p-2 rounded-2xl">
+                <svg id="soundIconOn" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path></svg>
+                <svg id="soundIconOff" xmlns="http://www.w3.org/2000/svg" class="w-4 h-4 hidden opacity-60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon><line x1="23" y1="9" x2="17" y2="15"></line><line x1="17" y1="9" x2="23" y2="15"></line></svg>
+            </button>
+            <button id="restartBtn" class="btn-liquid text-xs font-bold px-4 py-1.5 rounded-2xl">
+                Yeniden Başlat
+            </button>
+        </div>
+    </header>
+
+    <!-- Bilardo Masası -->
+    <div class="table-container" id="tableContainer">
+        <canvas id="poolCanvas"></canvas>
+
+        <!-- Kısa Durum Bildirimi -->
+        <div id="statusToast" class="hidden pointer-events-none absolute top-8 left-1/2 -translate-x-1/2 z-20 px-5 py-2 rounded-full liquid-panel text-xs sm:text-sm font-bold text-amber-100 pop-in whitespace-nowrap">
+            Beyaz topu yerleştirmek için dokunun
+        </div>
+
+        <!-- Oyun Sonu Mesaj Kutusu (Ateşli Liquid Glass Modal) -->
+        <div id="gameOverModal" class="hidden absolute inset-0 z-30 bg-black/75 backdrop-blur-md rounded-[54px] flex flex-col items-center justify-center p-4 text-center">
+            <div class="liquid-panel modal-pop rounded-3xl p-7 max-w-xs w-full border border-amber-400/70">
+                <div class="text-3xl mb-2">🔥🐉</div>
+                <h2 id="winnerTitle" class="text-2xl font-black text-amber-300 drop-shadow-[0_0_12px_rgba(251,146,60,0.8)] mb-1">Oyun Bitti!</h2>
+                <p id="winnerDesc" class="text-sm text-orange-100 mb-6">Oyuncu 1 kazandı.</p>
+                <button id="modalRestartBtn" class="btn-liquid w-full py-3 rounded-2xl text-sm font-extrabold tracking-wide">
+                    Tekrar Oyna
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Alt Bar: Alevli Enerji Güç Göstergesi ve İpucu -->
+    <footer class="liquid-panel w-full max-w-[960px] mt-3 sm:mt-4 flex items-center justify-between gap-4 px-4 py-2 rounded-2xl">
+        <p id="hintText" class="text-[11px] sm:text-xs font-medium text-orange-100/90 truncate">
+            Ejderha ıstakasıyla vuruş yapmak için beyaz topun üzerinden geri sürükleyip bırakın.
+        </p>
+        <div class="flex items-center gap-2.5 shrink-0">
+            <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-wider text-amber-300 drop-shadow-[0_0_6px_rgba(251,146,60,0.8)]">Güç</span>
+            <div class="w-32 sm:w-44 h-3 bg-black/50 rounded-full overflow-hidden border border-orange-400/50 shadow-inner p-[1px]">
+                <div id="powerBarFill" class="h-full w-0 rounded-full"></div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Sol Alt Köşe İmza & Not Rozeti -->
+    <!-- Sol Alt Köşe İmza Rozeti -->
+    <div class="credit-badge">
+        <div class="text-[11px] sm:text-xs font-extrabold tracking-wide text-amber-400 drop-shadow-[0_0_6px_rgba(251,146,60,0.55)]">11-C İMTAL</div>
+        <div class="text-[10px] sm:text-[11px] font-semibold text-orange-50/95">Yapımcı: Samet K</div>
+        <div class="mt-1 pt-1 border-t border-orange-300/20 text-[9px] sm:text-[9.5px] font-normal leading-snug text-orange-100/80">
+            Unblocked 8 - TOP Bilardo / İMTAL ( Özel yapımdır, lütfen siteden şikayetçi olmayın sonra kapatıyorlar. İyi eğlenceler.
+        </div>
+    </div>
+
+    <script>
+        /**
+         * 8 Top Bilardo - Ejderha & Ateş Sürümü
+         * Gelişmiş 2D fizik motoru + Ejderhalı ıstaka + Fırlayan Ejderha Yumurtası + Şatafatlı Efektler
+         */
+        const LOGICAL_WIDTH = 1000;
+        const LOGICAL_HEIGHT = 500;
+        const BALL_RADIUS = 13;
+        const POCKET_RADIUS = 26;
+        const FRICTION = 0.9885;
+        const WALL_BOUNCE = 0.78;
+        const MIN_VELOCITY = 0.08;
+        const MAX_PULL_DISTANCE = 175;
+        const MAX_SHOT_SPEED = 24;
+
+        // DOM Elemanları
+        const bgCanvas = document.getElementById('bgCanvas');
+        const bgCtx = bgCanvas.getContext('2d');
+        const canvas = document.getElementById('poolCanvas');
+        const ctx = canvas.getContext('2d');
+
+        const powerBarFill = document.getElementById('powerBarFill');
+        const statusToast = document.getElementById('statusToast');
+        const hintText = document.getElementById('hintText');
+        const gameOverModal = document.getElementById('gameOverModal');
+        const winnerTitle = document.getElementById('winnerTitle');
+        const winnerDesc = document.getElementById('winnerDesc');
+
+        const p1Card = document.getElementById('p1Card');
+        const p2Card = document.getElementById('p2Card');
+        const p1Dot = document.getElementById('p1Dot');
+        const p2Dot = document.getElementById('p2Dot');
+        const p1GroupEl = document.getElementById('p1Group');
+        const p2GroupEl = document.getElementById('p2Group');
+        const p1ScoreEl = document.getElementById('p1Score');
+        const p2ScoreEl = document.getElementById('p2Score');
+        const p1BallsEl = document.getElementById('p1Balls');
+        const p2BallsEl = document.getElementById('p2Balls');
+
+        const modeToggleBtn = document.getElementById('modeToggleBtn');
+        const soundToggleBtn = document.getElementById('soundToggleBtn');
+        const soundIconOn = document.getElementById('soundIconOn');
+        const soundIconOff = document.getElementById('soundIconOff');
+        const restartBtn = document.getElementById('restartBtn');
+        const modalRestartBtn = document.getElementById('modalRestartBtn');
+
+        // Ses Motoru
+        let audioCtx = null;
+        let soundEnabled = true;
+
+        function playSound(type, intensity = 0.5) {
+            if (!soundEnabled) return;
+            try {
+                if (!audioCtx) {
+                    const AudioContext = window.AudioContext || window.webkitAudioContext;
+                    audioCtx = new AudioContext();
+                }
+                if (audioCtx.state === 'suspended') audioCtx.resume();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                const now = audioCtx.currentTime;
+
+                if (type === 'hit') {
+                    osc.type = 'triangle';
+                    osc.frequency.setValueAtTime(175 + intensity * 150, now);
+                    osc.frequency.exponentialRampToValueAtTime(50, now + 0.07);
+                    gain.gain.setValueAtTime(Math.min(0.28, intensity * 0.25), now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.075);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.08);
+                } else if (type === 'pocket') {
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(210, now);
+                    osc.frequency.exponentialRampToValueAtTime(48, now + 0.26);
+                    gain.gain.setValueAtTime(0.18, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.28);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.29);
+                } else if (type === 'egg') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(420, now);
+                    osc.frequency.exponentialRampToValueAtTime(120, now + 0.18);
+                    gain.gain.setValueAtTime(0.2, now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.19);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.2);
+                } else if (type === 'cushion') {
+                    osc.type = 'sine';
+                    osc.frequency.setValueAtTime(105, now);
+                    osc.frequency.exponentialRampToValueAtTime(42, now + 0.055);
+                    gain.gain.setValueAtTime(Math.min(0.16, intensity * 0.15), now);
+                    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.06);
+                    osc.connect(gain);
+                    gain.connect(audioCtx.destination);
+                    osc.start(now);
+                    osc.stop(now + 0.065);
+                }
+            } catch (e) {}
+        }
+
+        // Delik Konumları
+        const pockets = [
+            { x: 6, y: 6, r: POCKET_RADIUS + 4 },
+            { x: LOGICAL_WIDTH / 2, y: -4, r: POCKET_RADIUS },
+            { x: LOGICAL_WIDTH - 6, y: 6, r: POCKET_RADIUS + 4 },
+            { x: 6, y: LOGICAL_HEIGHT - 6, r: POCKET_RADIUS + 4 },
+            { x: LOGICAL_WIDTH / 2, y: LOGICAL_HEIGHT + 4, r: POCKET_RADIUS },
+            { x: LOGICAL_WIDTH - 6, y: LOGICAL_HEIGHT - 6, r: POCKET_RADIUS + 4 }
+        ];
+
+        // Canlı Top Renkleri
+        const BALL_COLORS = {
+            0: '#fffbeb',
+            1: '#facc15',
+            2: '#3b82f6',
+            3: '#ef4444',
+            4: '#a855f7',
+            5: '#f97316',
+            6: '#22c55e',
+            7: '#be123c',
+            8: '#0f172a',
+            9: '#facc15',
+            10: '#3b82f6',
+            11: '#ef4444',
+            12: '#a855f7',
+            13: '#f97316',
+            14: '#22c55e',
+            15: '#be123c'
+        };
+
+        // Oyun Değişkenleri
+        let balls = [];
+        let gameMode = '2p';
+        let currentPlayer = 1;
+        let playerGroups = { 1: null, 2: null };
+        let ballsPocketedThisTurn = [];
+        let isMoving = false;
+        let isPlacingCueBall = false;
+        let gameOver = false;
+        let firstTurnAfterBreak = true;
+
+        // Nişan Alma & Sürükleme
+        let isDragging = false;
+        let dragStart = { x: 0, y: 0 };
+        let dragCurrent = { x: 0, y: 0 };
+        let toastTimer = null;
+
+        // Animasyon & Görsel Efekt Dizileri
+        let time = 0;
+        let screenShake = 0;
+        let particles = [];      // Kıvılcım, ateş, duman parçacıkları
+        let shockwaves = [];     // Genişleyen enerji / ateş halkaları
+        let dragonEggs = [];     // Ejderhanın ağzından fırlayan yumurtalar
+        let floatingTexts = [];  // "ATEŞ!", "MÜTHİŞ!", "GİRDİ!" metinleri
+        let pocketBeams = [];    // Delikten yükselen ışık sütunları & kor parlamaları
+        let bgEmbers = [];       // Arka plan közleri
+
+        // Masadaki Amblem Reaksiyon Durumu
+        let emblemReaction = {
+            mode: 'normal',      // 'normal' | 'turbo' | 'pulse' | 'burst' | 'flameWave'
+            timer: 0,
+            duration: 180,       // ~3 saniye
+            burstTick: 0
+        };
+        const REACTION_MODES = ['turbo', 'pulse', 'burst', 'flameWave'];
+        let reactionIndex = 0;
+
+        // Arka plan közlerini oluştur
+        function initBgEmbers() {
+            bgEmbers = [];
+            for (let i = 0; i < 65; i++) {
+                bgEmbers.push({
+                    x: Math.random() * window.innerWidth,
+                    y: Math.random() * window.innerHeight,
+                    r: 1.2 + Math.random() * 3.2,
+                    vy: 0.4 + Math.random() * 1.4,
+                    vx: (Math.random() - 0.5) * 0.6,
+                    alpha: 0.2 + Math.random() * 0.7,
+                    hue: 10 + Math.random() * 32
+                });
+            }
+        }
+
+        function updateAndDrawBg() {
+            bgCtx.clearRect(0, 0, bgCanvas.width, bgCanvas.height);
+            for (const e of bgEmbers) {
+                e.y -= e.vy;
+                e.x += e.vx + Math.sin(time * 2 + e.y * 0.01) * 0.35;
+                if (e.y < -10) {
+                    e.y = bgCanvas.height + 10;
+                    e.x = Math.random() * bgCanvas.width;
+                }
+                bgCtx.save();
+                bgCtx.globalAlpha = e.alpha * (0.65 + 0.35 * Math.sin(time * 4 + e.x));
+                bgCtx.fillStyle = `hsl(${e.hue}, 100%, 60%)`;
+                bgCtx.shadowColor = `hsl(${e.hue}, 100%, 50%)`;
+                bgCtx.shadowBlur = 12;
+                bgCtx.beginPath();
+                bgCtx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+                bgCtx.fill();
+                bgCtx.restore();
+            }
+        }
+
+        function showToast(msg, duration = 2600) {
+            statusToast.textContent = msg;
+            statusToast.classList.remove('hidden');
+            if (toastTimer) clearTimeout(toastTimer);
+            if (duration > 0) {
+                toastTimer = setTimeout(() => statusToast.classList.add('hidden'), duration);
+            }
+        }
+
+        function spawnParticles(x, y, count = 18, speed = 5, colors = ['#fef08a', '#f97316', '#ef4444', '#dc2626']) {
+            for (let i = 0; i < count; i++) {
+                const ang = Math.random() * Math.PI * 2;
+                const spd = speed * (0.3 + Math.random() * 1.1);
+                particles.push({
+                    x, y,
+                    vx: Math.cos(ang) * spd,
+                    vy: Math.sin(ang) * spd,
+                    life: 1,
+                    decay: 0.018 + Math.random() * 0.025,
+                    r: 2 + Math.random() * 4.5,
+                    color: colors[Math.floor(Math.random() * colors.length)]
+                });
+            }
+        }
+
+        function spawnShockwave(x, y, maxR = 65, color = '#fb923c', lineWidth = 4) {
+            shockwaves.push({
+                x, y,
+                r: 6,
+                maxR,
+                life: 1,
+                color,
+                lineWidth
+            });
+        }
+
+        function spawnFloatingText(x, y, text, color = '#fde047') {
+            floatingTexts.push({
+                x, y,
+                vy: -1.4,
+                text,
+                color,
+                life: 1,
+                scale: 0.6
+            });
+        }
+
+        function spawnDragonEgg(startX, startY, angle, power) {
+            const spd = 14 + (power / MAX_SHOT_SPEED) * 10;
+            dragonEggs.push({
+                x: startX,
+                y: startY,
+                vx: Math.cos(angle) * spd,
+                vy: Math.sin(angle) * spd,
+                angle,
+                life: 1,
+                spin: 0,
+                trail: []
+            });
+            playSound('egg', 0.9);
+            spawnParticles(startX, startY, 16, 4.5, ['#fef08a', '#fb923c', '#ef4444']);
+        }
+
+        function spawnPocketLightBeam(x, y, color = '#fde047') {
+            pocketBeams.push({
+                x, y,
+                life: 1,
+                color,
+                width: 44 + Math.random() * 14,
+                height: 220 + Math.random() * 60
+            });
+        }
+
+        function triggerEmblemReaction() {
+            const mode = REACTION_MODES[reactionIndex % REACTION_MODES.length];
+            reactionIndex++;
+            emblemReaction.mode = mode;
+            emblemReaction.timer = emblemReaction.duration;
+            emblemReaction.burstTick = 0;
+
+            if (mode === 'burst') {
+                spawnShockwave(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, 220, '#fde047', 5);
+                spawnShockwave(250, LOGICAL_HEIGHT / 2, 110, '#fb923c', 3.5);
+                spawnShockwave(750, LOGICAL_HEIGHT / 2, 110, '#fb923c', 3.5);
+            }
+        }
+
+        function resizeCanvas() {
+            bgCanvas.width = window.innerWidth;
+            bgCanvas.height = window.innerHeight;
+            if (bgEmbers.length === 0) initBgEmbers();
+
+            const rect = canvas.getBoundingClientRect();
+            const dpr = Math.min(window.devicePixelRatio || 1, 2);
+            canvas.width = Math.max(1, Math.floor(rect.width * dpr));
+            canvas.height = Math.max(1, Math.floor(rect.height * dpr));
+        }
+
+        function initGame() {
+            balls = [];
+            particles = [];
+            shockwaves = [];
+            dragonEggs = [];
+            floatingTexts = [];
+            pocketBeams = [];
+            screenShake = 0;
+            emblemReaction = { mode: 'normal', timer: 0, duration: 180, burstTick: 0 };
+
+            currentPlayer = 1;
+            playerGroups = { 1: null, 2: null };
+            ballsPocketedThisTurn = [];
+            isMoving = false;
+            isPlacingCueBall = false;
+            gameOver = false;
+            firstTurnAfterBreak = true;
+            isDragging = false;
+            powerBarFill.style.width = '0%';
+            gameOverModal.classList.add('hidden');
+            statusToast.classList.add('hidden');
+
+            // Beyaz top
+            balls.push({
+                id: 0,
+                x: 250,
+                y: LOGICAL_HEIGHT / 2,
+                vx: 0,
+                vy: 0,
+                color: BALL_COLORS[0],
+                stripe: false,
+                pocketed: false,
+                trail: []
+            });
+
+            const rackOrder = [1, 9, 2, 3, 8, 10, 11, 4, 12, 5, 6, 13, 14, 7, 15];
+            const startX = 700;
+            const startY = LOGICAL_HEIGHT / 2;
+            const rowSpacing = BALL_RADIUS * Math.sqrt(3) + 0.6;
+            const colSpacing = BALL_RADIUS * 2 + 0.6;
+
+            let idx = 0;
+            for (let row = 0; row < 5; row++) {
+                for (let col = 0; col <= row; col++) {
+                    const id = rackOrder[idx++];
+                    balls.push({
+                        id,
+                        x: startX + row * rowSpacing,
+                        y: startY + (col - row / 2) * colSpacing,
+                        vx: 0,
+                        vy: 0,
+                        color: BALL_COLORS[id],
+                        stripe: id >= 9,
+                        pocketed: false,
+                        trail: []
+                    });
+                }
+            }
+
+            updateUI();
+        }
+
+        function getCueBall() {
+            return balls.find(b => b.id === 0);
+        }
+
+        function renderMiniBalls(container, ballList) {
+            if (!ballList || ballList.length === 0) {
+                container.innerHTML = '<span class="text-[9px] text-orange-200/45 italic">Henüz top yok</span>';
+                return;
+            }
+            // Yeni eklenen toplarda pop-in animasyonunu korumak için mevcut id'leri kontrol et
+            const existingIds = new Set(Array.from(container.querySelectorAll('.mini-ball')).map(el => el.dataset.id));
+            if (existingIds.size === 0) container.innerHTML = '';
+
+            // Eksik olanları kaldır (reset vb. durumlar için)
+            const targetIds = new Set(ballList.map(b => String(b.id)));
+            container.querySelectorAll('.mini-ball').forEach(el => {
+                if (!targetIds.has(el.dataset.id)) el.remove();
+            });
+
+            for (const b of ballList) {
+                if (existingIds.has(String(b.id))) continue;
+                const el = document.createElement('div');
+                el.className = 'mini-ball';
+                el.dataset.id = String(b.id);
+                el.title = `${b.id} Numaralı Top`;
+                if (b.stripe) {
+                    el.style.background = `linear-gradient(180deg, #fffbeb 0%, #fffbeb 22%, ${b.color} 22%, ${b.color} 78%, #fffbeb 78%, #fffbeb 100%)`;
+                } else {
+                    el.style.background = b.color;
+                }
+                const num = document.createElement('span');
+                num.className = 'mini-ball-num';
+                num.textContent = b.id;
+                el.appendChild(num);
+                container.appendChild(el);
+            }
+        }
+
+        function updateUI() {
+            const p1IsActive = currentPlayer === 1;
+            p1Card.className = `flex flex-col gap-1 px-3 py-1.5 rounded-2xl transition-all duration-300 min-w-[140px] max-w-[260px] ${p1IsActive ? 'player-active' : 'player-inactive'}`;
+            p1Dot.className = p1IsActive ? 'w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047]' : 'w-2.5 h-2.5 rounded-full bg-orange-900';
+
+            const p2IsActive = currentPlayer === 2 && gameMode === '2p';
+            p2Card.style.display = gameMode === '2p' ? 'flex' : 'none';
+            p2Card.className = `flex flex-col gap-1 px-3 py-1.5 rounded-2xl transition-all duration-300 min-w-[140px] max-w-[260px] ${p2IsActive ? 'player-active' : 'player-inactive'}`;
+            p2Dot.className = p2IsActive ? 'w-2.5 h-2.5 rounded-full bg-amber-300 shadow-[0_0_8px_#fde047]' : 'w-2.5 h-2.5 rounded-full bg-orange-900';
+
+            const groupLabel = (g) => {
+                if (g === 'solid') return 'Düz (1-7)';
+                if (g === 'stripe') return 'Çizgili (9-15)';
+                return 'Belirsiz';
+            };
+            p1GroupEl.textContent = `Grup: ${groupLabel(playerGroups[1])}`;
+            p2GroupEl.textContent = `Grup: ${groupLabel(playerGroups[2])}`;
+
+            const getPlayerBalls = (player) => {
+                if (gameMode === '1p') return balls.filter(b => b.id !== 0 && b.pocketed).sort((a, b) => a.id - b.id);
+                const g = playerGroups[player];
+                if (!g) return [];
+                return balls.filter(b => b.pocketed && b.id !== 0 && b.id !== 8 && (g === 'solid' ? b.id <= 7 : b.id >= 9)).sort((a, b) => a.id - b.id);
+            };
+
+            const p1List = getPlayerBalls(1);
+            const p2List = getPlayerBalls(2);
+
+            p1ScoreEl.textContent = p1List.length;
+            p2ScoreEl.textContent = p2List.length;
+
+            renderMiniBalls(p1BallsEl, p1List);
+            renderMiniBalls(p2BallsEl, p2List);
+
+            hintText.textContent = isPlacingCueBall
+                ? 'Faul! Beyaz topu masa üzerinde uygun bir yere dokunarak yerleştirin.'
+                : 'Ejderha ıstakasıyla vuruş yapmak için beyaz topun üzerinden geri sürükleyip bırakın.';
+        }
+
+        function updateEffects() {
+            // Ekran sarsıntısını azalt
+            if (screenShake > 0) {
+                screenShake *= 0.86;
+                if (screenShake < 0.25) screenShake = 0;
+            }
+
+            // Amblem Reaksiyon Zamanlayıcısı
+            if (emblemReaction.timer > 0) {
+                emblemReaction.timer--;
+                if (emblemReaction.mode === 'burst') {
+                    emblemReaction.burstTick++;
+                    if (emblemReaction.burstTick % 35 === 0) {
+                        spawnShockwave(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, 195, '#fb923c', 3.5);
+                    }
+                }
+                if (emblemReaction.timer <= 0) {
+                    emblemReaction.mode = 'normal';
+                }
+            }
+
+            // Delikten Yükselen Işık Sütunları
+            for (let i = pocketBeams.length - 1; i >= 0; i--) {
+                const beam = pocketBeams[i];
+                beam.life -= 0.024;
+                if (beam.life <= 0) pocketBeams.splice(i, 1);
+            }
+
+            // Parçacıklar
+            for (let i = particles.length - 1; i >= 0; i--) {
+                const p = particles[i];
+                p.x += p.vx;
+                p.y += p.vy;
+                p.vx *= 0.94;
+                p.vy *= 0.94;
+                p.life -= p.decay;
+                if (p.life <= 0) particles.splice(i, 1);
+            }
+
+            // Şok dalgaları
+            for (let i = shockwaves.length - 1; i >= 0; i--) {
+                const s = shockwaves[i];
+                s.r += (s.maxR - s.r) * 0.16;
+                s.life -= 0.045;
+                if (s.life <= 0) shockwaves.splice(i, 1);
+            }
+
+            // Ejderha Yumurtaları
+            for (let i = dragonEggs.length - 1; i >= 0; i--) {
+                const egg = dragonEggs[i];
+                egg.trail.push({ x: egg.x, y: egg.y });
+                if (egg.trail.length > 10) egg.trail.shift();
+
+                egg.x += egg.vx;
+                egg.y += egg.vy;
+                egg.spin += 0.35;
+                egg.life -= 0.042;
+
+                // Uçuş sırasında ateş kıvılcımları
+                if (Math.random() < 0.85) {
+                    particles.push({
+                        x: egg.x, y: egg.y,
+                        vx: (Math.random() - 0.5) * 2.5,
+                        vy: (Math.random() - 0.5) * 2.5,
+                        life: 0.9,
+                        decay: 0.055,
+                        r: 2 + Math.random() * 3.5,
+                        color: Math.random() > 0.4 ? '#fb923c' : '#fef08a'
+                    });
+                }
+
+                // Çatlama ve patlama anı
+                if (egg.life <= 0) {
+                    spawnShockwave(egg.x, egg.y, 92, '#fde047', 6);
+                    spawnShockwave(egg.x, egg.y, 58, '#ef4444', 4);
+                    spawnParticles(egg.x, egg.y, 28, 7.5, ['#fef08a', '#f97316', '#ef4444', '#ffffff']);
+                    screenShake = Math.max(screenShake, 7);
+                    dragonEggs.splice(i, 1);
+                }
+            }
+
+            // Uçuşan Metinler
+            for (let i = floatingTexts.length - 1; i >= 0; i--) {
+                const ft = floatingTexts[i];
+                ft.y += ft.vy;
+                ft.scale += (1.15 - ft.scale) * 0.2;
+                ft.life -= 0.022;
+                if (ft.life <= 0) floatingTexts.splice(i, 1);
+            }
+        }
+
+        function updatePhysics() {
+            const subSteps = 3;
+            let anyMoving = false;
+
+            for (let step = 0; step < subSteps; step++) {
+                for (const b of balls) {
+                    if (b.pocketed) continue;
+
+                    b.x += b.vx / subSteps;
+                    b.y += b.vy / subSteps;
+
+                    if (step === 0) {
+                        const speed = Math.hypot(b.vx, b.vy);
+                        if (speed > 1.2) {
+                            b.trail.push({ x: b.x, y: b.y });
+                            if (b.trail.length > 10) b.trail.shift();
+                            if (speed > 5 && Math.random() < 0.35) {
+                                particles.push({
+                                    x: b.x, y: b.y,
+                                    vx: (Math.random() - 0.5) * 1.4,
+                                    vy: (Math.random() - 0.5) * 1.4,
+                                    life: 0.7,
+                                    decay: 0.06,
+                                    r: 1.5 + Math.random() * 2.5,
+                                    color: b.id === 0 ? '#fef08a' : '#fb923c'
+                                });
+                            }
+                        } else if (b.trail.length > 0) {
+                            b.trail.shift();
+                        }
+
+                        b.vx *= FRICTION;
+                        b.vy *= FRICTION;
+
+                        if (Math.hypot(b.vx, b.vy) < MIN_VELOCITY) {
+                            b.vx = 0;
+                            b.vy = 0;
+                        }
+                    }
+
+                    // Deliğe girme kontrolü
+                    for (const p of pockets) {
+                        const dist = Math.hypot(b.x - p.x, b.y - p.y);
+                        if (dist < p.r) {
+                            b.pocketed = true;
+                            b.vx = 0;
+                            b.vy = 0;
+                            b.trail = [];
+                            ballsPocketedThisTurn.push(b);
+                            playSound('pocket', 0.9);
+
+                            // Şatafatlı delik ışık sütunu, çift şok dalgası & kıvılcım patlaması
+                            spawnPocketLightBeam(p.x, p.y, b.id === 0 ? '#fca5a5' : '#fde047');
+                            spawnShockwave(p.x, p.y, 125, '#facc15', 7.5);
+                            spawnShockwave(p.x, p.y, 78, '#ef4444', 5.5);
+                            spawnParticles(p.x, p.y, 48, 9.2, ['#fef08a', '#fb923c', '#ef4444', '#ffffff']);
+                            screenShake = Math.max(screenShake, 11);
+
+                            // Masadaki amblemleri harekete geçir
+                            triggerEmblemReaction();
+
+                            // Oyuncu panellerindeki mini top ikonlarını anında güncelle
+                            updateUI();
+
+                            const shouts = ['ATEŞ!', 'MÜTHİŞ!', 'GİRDİ!', 'EFSANE!'];
+                            const shout = b.id === 0 ? 'FAUL!' : shouts[Math.floor(Math.random() * shouts.length)];
+                            spawnFloatingText(
+                                Math.max(70, Math.min(LOGICAL_WIDTH - 70, p.x)),
+                                Math.max(60, Math.min(LOGICAL_HEIGHT - 40, p.y)),
+                                shout,
+                                b.id === 0 ? '#fca5a5' : '#fde047'
+                            );
+                            break;
+                        }
+                    }
+
+                    if (b.pocketed) continue;
+
+                    // Banttan sekme
+                    if (b.x - BALL_RADIUS < 0) {
+                        b.x = BALL_RADIUS;
+                        b.vx = Math.abs(b.vx) * WALL_BOUNCE;
+                        if (Math.abs(b.vx) > 2) {
+                            playSound('cushion', Math.abs(b.vx) / 14);
+                            spawnParticles(0, b.y, 6, 3.5, ['#fb923c', '#fef08a']);
+                            spawnShockwave(0, b.y, 32, '#f97316', 2.5);
+                        }
+                    } else if (b.x + BALL_RADIUS > LOGICAL_WIDTH) {
+                        b.x = LOGICAL_WIDTH - BALL_RADIUS;
+                        b.vx = -Math.abs(b.vx) * WALL_BOUNCE;
+                        if (Math.abs(b.vx) > 2) {
+                            playSound('cushion', Math.abs(b.vx) / 14);
+                            spawnParticles(LOGICAL_WIDTH, b.y, 6, 3.5, ['#fb923c', '#fef08a']);
+                            spawnShockwave(LOGICAL_WIDTH, b.y, 32, '#f97316', 2.5);
+                        }
+                    }
+
+                    if (b.y - BALL_RADIUS < 0) {
+                        b.y = BALL_RADIUS;
+                        b.vy = Math.abs(b.vy) * WALL_BOUNCE;
+                        if (Math.abs(b.vy) > 2) {
+                            playSound('cushion', Math.abs(b.vy) / 14);
+                            spawnParticles(b.x, 0, 6, 3.5, ['#fb923c', '#fef08a']);
+                            spawnShockwave(b.x, 0, 32, '#f97316', 2.5);
+                        }
+                    } else if (b.y + BALL_RADIUS > LOGICAL_HEIGHT) {
+                        b.y = LOGICAL_HEIGHT - BALL_RADIUS;
+                        b.vy = -Math.abs(b.vy) * WALL_BOUNCE;
+                        if (Math.abs(b.vy) > 2) {
+                            playSound('cushion', Math.abs(b.vy) / 14);
+                            spawnParticles(b.x, LOGICAL_HEIGHT, 6, 3.5, ['#fb923c', '#fef08a']);
+                            spawnShockwave(b.x, LOGICAL_HEIGHT, 32, '#f97316', 2.5);
+                        }
+                    }
+                }
+
+                // Toplar arası elastik çarpışma
+                for (let i = 0; i < balls.length; i++) {
+                    const b1 = balls[i];
+                    if (b1.pocketed) continue;
+                    for (let j = i + 1; j < balls.length; j++) {
+                        const b2 = balls[j];
+                        if (b2.pocketed) continue;
+
+                        const dx = b2.x - b1.x;
+                        const dy = b2.y - b1.y;
+                        const dist = Math.hypot(dx, dy);
+                        const minDist = BALL_RADIUS * 2;
+
+                        if (dist > 0 && dist < minDist) {
+                            const nx = dx / dist;
+                            const ny = dy / dist;
+
+                            const overlap = (minDist - dist) / 2;
+                            b1.x -= nx * overlap;
+                            b1.y -= ny * overlap;
+                            b2.x += nx * overlap;
+                            b2.y += ny * overlap;
+
+                            const dvx = b1.vx - b2.vx;
+                            const dvy = b1.vy - b2.vy;
+                            const vn = dvx * nx + dvy * ny;
+
+                            if (vn > 0) {
+                                const impulse = vn * 0.96;
+                                b1.vx -= impulse * nx;
+                                b1.vy -= impulse * ny;
+                                b2.vx += impulse * nx;
+                                b2.vy += impulse * ny;
+
+                                if (step === 0 && vn > 0.8) {
+                                    const mx = (b1.x + b2.x) / 2;
+                                    const my = (b1.y + b2.y) / 2;
+                                    const intensity = Math.min(1, vn / 14);
+                                    playSound('hit', intensity);
+                                    spawnParticles(mx, my, 8 + Math.floor(intensity * 14), 3 + intensity * 4.5);
+                                    spawnShockwave(mx, my, 24 + intensity * 38, '#fb923c', 3);
+                                    screenShake = Math.max(screenShake, intensity * 6.5);
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+
+            for (const b of balls) {
+                if (!b.pocketed && (b.vx !== 0 || b.vy !== 0)) {
+                    anyMoving = true;
+                    break;
+                }
+            }
+
+            if (isMoving && !anyMoving) {
+                isMoving = false;
+                evaluateTurn();
+            } else {
+                isMoving = anyMoving;
+            }
+        }
+
+        function evaluateTurn() {
+            const cuePocketed = ballsPocketedThisTurn.some(b => b.id === 0);
+            const eightPocketed = ballsPocketedThisTurn.some(b => b.id === 8);
+            const numberedPocketed = ballsPocketedThisTurn.filter(b => b.id !== 0 && b.id !== 8);
+
+            if (eightPocketed) {
+                if (gameMode === '1p') {
+                    const remaining = balls.filter(b => b.id !== 0 && b.id !== 8 && !b.pocketed).length;
+                    if (remaining === 0 && !cuePocketed) {
+                        endGame('Tebrikler!', 'Ejderha ustası! Tüm topları sokup 8 Top ile kazandınız.');
+                    } else {
+                        endGame('Oyun Bitti', '8 Top erken veya faulle deliğe girdi.');
+                    }
+                } else {
+                    const myGroup = playerGroups[currentPlayer];
+                    const remainingMyBalls = myGroup
+                        ? balls.filter(b => !b.pocketed && b.id !== 0 && b.id !== 8 && (myGroup === 'solid' ? b.id <= 7 : b.id >= 9)).length
+                        : 1;
+                    if (remainingMyBalls === 0 && !cuePocketed) {
+                        endGame(`Oyuncu ${currentPlayer} Kazandı!`, '8 Top alevler içinde deliğe sokuldu!');
+                    } else {
+                        const other = currentPlayer === 1 ? 2 : 1;
+                        endGame(`Oyuncu ${other} Kazandı!`, `Oyuncu ${currentPlayer}, 8 Topu erken veya faulle soktu.`);
+                    }
+                }
+                ballsPocketedThisTurn = [];
+                updateUI();
+                return;
+            }
+
+            let switchPlayer = false;
+
+            if (gameMode === '2p' && !playerGroups[1] && numberedPocketed.length > 0) {
+                const firstBall = numberedPocketed[0];
+                const g = firstBall.id <= 7 ? 'solid' : 'stripe';
+                playerGroups[currentPlayer] = g;
+                playerGroups[currentPlayer === 1 ? 2 : 1] = g === 'solid' ? 'stripe' : 'solid';
+                if (!firstTurnAfterBreak) {
+                    showToast(`Oyuncu ${currentPlayer}: ${g === 'solid' ? 'Düz' : 'Çizgili'} topları aldı`);
+                }
+            }
+
+            firstTurnAfterBreak = false;
+
+            if (cuePocketed) {
+                const cue = getCueBall();
+                cue.pocketed = false;
+                cue.x = 250;
+                cue.y = LOGICAL_HEIGHT / 2;
+                isPlacingCueBall = true;
+                switchPlayer = true;
+                showToast('Faul! Beyaz topu istediğiniz yere yerleştirin.', 3200);
+            } else if (numberedPocketed.length === 0) {
+                switchPlayer = true;
+            } else if (gameMode === '2p' && playerGroups[currentPlayer]) {
+                const scoredOwn = numberedPocketed.some(b =>
+                    playerGroups[currentPlayer] === 'solid' ? b.id <= 7 : b.id >= 9
+                );
+                if (!scoredOwn) switchPlayer = true;
+            }
+
+            if (gameMode === '2p' && switchPlayer) {
+                currentPlayer = currentPlayer === 1 ? 2 : 1;
+            }
+
+            ballsPocketedThisTurn = [];
+            updateUI();
+        }
+
+        function endGame(title, desc) {
+            gameOver = true;
+            winnerTitle.textContent = title;
+            winnerDesc.textContent = desc;
+            gameOverModal.classList.remove('hidden');
+            spawnShockwave(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, 340, '#facc15', 10);
+            spawnParticles(LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, 70, 12);
+        }
+
+        /**
+         * Masanın kırmızı çuha yüzeyindeki yeni geometrik ejderha yıldızı & alev rün amblemlerini çizer.
+         * Top girdiğinde turbo, pulse, burst veya flameWave reaksiyonu verir.
+         */
+        function drawEmblems() {
+            const active = emblemReaction.timer > 0;
+            const rRatio = active ? emblemReaction.timer / emblemReaction.duration : 0;
+            const mode = emblemReaction.mode;
+
+            let speedMult = 1;
+            let scaleMult = 1;
+            let alphaBoost = 1;
+            let shakeX = 0;
+            let shakeY = 0;
+            let primaryColor = 'rgba(251, 146, 60, ';
+            let secondaryColor = 'rgba(253, 224, 71, ';
+
+            if (active) {
+                if (mode === 'turbo') {
+                    speedMult = -6.5 * (0.4 + 0.6 * rRatio);
+                    scaleMult = 1 + 0.14 * Math.sin(time * 10) * rRatio;
+                    alphaBoost = 1.65;
+                    primaryColor = 'rgba(253, 224, 71, ';
+                } else if (mode === 'pulse') {
+                    scaleMult = 1 + 0.22 * Math.sin(time * 14) * rRatio;
+                    alphaBoost = 1.9;
+                    secondaryColor = 'rgba(255, 251, 235, ';
+                } else if (mode === 'burst') {
+                    shakeX = (Math.random() - 0.5) * 6 * rRatio;
+                    shakeY = (Math.random() - 0.5) * 6 * rRatio;
+                    alphaBoost = 1.5;
+                } else if (mode === 'flameWave') {
+                    speedMult = 3.2;
+                    scaleMult = 1 + 0.12 * Math.sin(time * 12);
+                    alphaBoost = 2.0;
+                    primaryColor = 'rgba(239, 68, 68, ';
+                    secondaryColor = 'rgba(254, 240, 138, ';
+                }
+            }
+
+            const pulse = 0.8 + 0.2 * Math.sin(time * 2.5);
+
+            // 1. Orta Büyük 8 Köşeli Ejderha Yıldızı (Octagram) & Alev Kanatlı Rünler
+            ctx.save();
+            ctx.translate(LOGICAL_WIDTH / 2 + shakeX, LOGICAL_HEIGHT / 2 + shakeY);
+            ctx.scale(scaleMult, scaleMult);
+
+            // Dış 8 Köşeli Yıldız (İki iç içe dönen kare)
+            ctx.save();
+            ctx.rotate(time * 0.22 * speedMult);
+            ctx.strokeStyle = `${primaryColor}${Math.min(0.9, 0.34 * pulse * alphaBoost)})`;
+            ctx.shadowColor = active ? '#fde047' : '#f97316';
+            ctx.shadowBlur = active ? 22 : 8;
+            ctx.lineWidth = active ? 3.4 : 2.6;
+            for (let s = 0; s < 2; s++) {
+                ctx.save();
+                ctx.rotate((Math.PI / 4) * s);
+                ctx.strokeRect(-76, -76, 152, 152);
+                ctx.restore();
+            }
+            ctx.restore();
+
+            // Ters Dönen Sivri Alev Kanatlı Rünler
+            ctx.save();
+            ctx.rotate(-time * 0.36 * speedMult);
+            ctx.strokeStyle = `${secondaryColor}${Math.min(0.9, 0.32 * pulse * alphaBoost)})`;
+            ctx.fillStyle = `${primaryColor}${Math.min(0.38, 0.12 * pulse * alphaBoost)})`;
+            ctx.lineWidth = 2.2;
+            for (let i = 0; i < 8; i++) {
+                ctx.rotate(Math.PI / 4);
+                ctx.beginPath();
+                ctx.moveTo(0, -44);
+                ctx.lineTo(13, -78);
+                ctx.lineTo(0, -112);
+                ctx.lineTo(-13, -78);
+                ctx.closePath();
+                ctx.fill();
+                ctx.stroke();
+            }
+            ctx.restore();
+
+            // Merkez Elmas Çekirdek
+            ctx.save();
+            ctx.rotate(time * 0.55 * speedMult);
+            ctx.fillStyle = `${secondaryColor}${Math.min(0.55, 0.18 * pulse * alphaBoost)})`;
+            ctx.beginPath();
+            ctx.moveTo(0, -34);
+            ctx.lineTo(34, 0);
+            ctx.lineTo(0, 34);
+            ctx.lineTo(-34, 0);
+            ctx.closePath();
+            ctx.fill();
+            ctx.strokeStyle = `${secondaryColor}${Math.min(0.95, 0.45 * alphaBoost)})`;
+            ctx.lineWidth = 2.2;
+            ctx.stroke();
+            ctx.restore();
+
+            ctx.restore();
+
+            // 2. Sol & Sağ Yan Elmas/Kalkan Çerçeveli Ejderha Pençesi Rünleri
+            [250, 750].forEach((ex, idx) => {
+                ctx.save();
+                ctx.translate(ex + shakeX, LOGICAL_HEIGHT / 2 + shakeY);
+                const dir = idx === 0 ? 1 : -1;
+                const sideScale = active ? scaleMult * (mode === 'flameWave' ? (1 + 0.08 * Math.sin(time * 12 + idx)) : 1) : 1;
+                ctx.scale(sideScale, sideScale);
+                ctx.rotate(time * 0.3 * dir * speedMult);
+
+                ctx.strokeStyle = `${primaryColor}${Math.min(0.9, 0.3 * pulse * alphaBoost)})`;
+                ctx.lineWidth = active ? 2.6 : 2;
+                ctx.beginPath();
+                ctx.moveTo(0, -48);
+                ctx.lineTo(48, 0);
+                ctx.lineTo(0, 48);
+                ctx.lineTo(-48, 0);
+                ctx.closePath();
+                ctx.stroke();
+
+                // İç 3'lü pençe / üçgen rün
+                ctx.strokeStyle = `${secondaryColor}${Math.min(0.9, 0.28 * pulse * alphaBoost)})`;
+                ctx.beginPath();
+                for (let k = 0; k < 3; k++) {
+                    const ang = (k * Math.PI * 2) / 3;
+                    const px = Math.cos(ang) * 28;
+                    const py = Math.sin(ang) * 28;
+                    k === 0 ? ctx.moveTo(px, py) : ctx.lineTo(px, py);
+                }
+                ctx.closePath();
+                ctx.stroke();
+
+                ctx.restore();
+            });
+        }
+
+        /**
+         * Tutma yerinden en ucundaki kırmızı uca kadar ıstakanın içine işlenmiş/çizilmiş gibi duran,
+         * parlayan pullu ve tam ucunda gerçekçi ejderha kafası bulunan ıstakayı çizer.
+         */
+        function drawDragonCue(cue, angle, pullRatio) {
+            const nx = Math.cos(angle);
+            const ny = Math.sin(angle);
+            const pullOffset = BALL_RADIUS + 12 + pullRatio * 95;
+            const cueLength = 265;
+
+            const tipX = cue.x - nx * pullOffset;
+            const tipY = cue.y - ny * pullOffset;
+
+            ctx.save();
+            // Yerel eksen: (0,0) = kırmızı vuruş ucu, (-cueLength, 0) = tutma yeri
+            ctx.translate(tipX, tipY);
+            ctx.rotate(angle);
+
+            // 1. Istaka Gölgesi
+            ctx.lineCap = 'round';
+            ctx.strokeStyle = 'rgba(0, 0, 0, 0.48)';
+            ctx.beginPath();
+            ctx.moveTo(-cueLength, 6);
+            ctx.lineTo(0, 6);
+            ctx.lineWidth = 10;
+            ctx.stroke();
+
+            // 2. Konik/Silindirik Istaka Gövdesi (Clip Path içinde ejderha işlemesi)
+            const makeCueBodyPath = () => {
+                ctx.beginPath();
+                ctx.moveTo(-cueLength, -6.4);
+                ctx.lineTo(-14, -4.4);
+                ctx.lineTo(0, -3.9);
+                ctx.lineTo(0, 3.9);
+                ctx.lineTo(-14, 4.4);
+                ctx.lineTo(-cueLength, 6.4);
+                ctx.closePath();
+            };
+
+            makeCueBodyPath();
+            const woodGrad = ctx.createLinearGradient(0, -6.5, 0, 6.5);
+            woodGrad.addColorStop(0, '#3b0707');
+            woodGrad.addColorStop(0.28, '#9a3412');
+            woodGrad.addColorStop(0.5, '#ea580c');
+            woodGrad.addColorStop(0.75, '#7c1206');
+            woodGrad.addColorStop(1, '#1c0503');
+            ctx.fillStyle = woodGrad;
+            ctx.fill();
+
+            // 3. Istaka İçine İşlenmiş Ejderha Gövdesi ve Sırayla Parlayan Pullar
+            ctx.save();
+            makeCueBodyPath();
+            ctx.clip();
+
+            // Koyu ejderha gövde şeridi (ahşap üzerine işleme)
+            ctx.fillStyle = 'rgba(69, 10, 10, 0.65)';
+            ctx.fillRect(-cueLength, -6.5, cueLength - 18, 13);
+
+            // Sırayla dalga halinde parlayan ejderha pulları (shimmer)
+            const scaleStep = 7.5;
+            for (let x = -cueLength + 4; x < -20; x += scaleStep) {
+                const wave = Math.sin(x * 0.08 + time * (6 + pullRatio * 6));
+                const shimmer = Math.max(0, wave);
+                const hue = 20 + shimmer * 32; // Kızıl -> Turuncu -> Altın
+                const light = 42 + shimmer * 38;
+
+                // Üst & Alt zarif pul kemerleri
+                for (let row = -1; row <= 1; row += 2) {
+                    const yOff = row * 2.2;
+                    ctx.fillStyle = `hsl(${hue}, 100%, ${light}%)`;
+                    ctx.beginPath();
+                    ctx.arc(x, yOff, 3.2, -Math.PI * 0.55, Math.PI * 0.55);
+                    ctx.fill();
+
+                    // Altın ışık yansıması
+                    if (shimmer > 0.65) {
+                        ctx.fillStyle = `rgba(255, 251, 235, ${(shimmer - 0.65) * 2.2})`;
+                        ctx.beginPath();
+                        ctx.arc(x + 1.2, yOff - 0.7, 1.1, 0, Math.PI * 2);
+                        ctx.fill();
+                    }
+                }
+            }
+
+            // İnce altın sırt çizgisi (işleme)
+            ctx.strokeStyle = 'rgba(253, 224, 71, 0.55)';
+            ctx.lineWidth = 1;
+            ctx.beginPath();
+            ctx.moveTo(-cueLength, 0);
+            ctx.lineTo(-20, 0);
+            ctx.stroke();
+
+            // Üst lake parlama çizgisi
+            ctx.fillStyle = 'rgba(255, 255, 255, 0.22)';
+            ctx.fillRect(-cueLength, -5.2, cueLength, 1.6);
+            ctx.restore();
+
+            // Istaka kenar konturu
+            makeCueBodyPath();
+            ctx.strokeStyle = 'rgba(254, 215, 170, 0.35)';
+            ctx.lineWidth = 0.8;
+            ctx.stroke();
+
+            // 4. Tam Uçta Gerçekçi, Detaylı Ejderha Kafası (kırmızı vuruş ucunun hemen gerisinde)
+            ctx.save();
+            ctx.translate(-15, 0);
+
+            // Geriye doğru kıvrılan keskin boynuzlar
+            ctx.fillStyle = '#fde047';
+            ctx.strokeStyle = '#7c2d12';
+            ctx.lineWidth = 0.7;
+            // Üst boynuz
+            ctx.beginPath();
+            ctx.moveTo(-4, -3.5);
+            ctx.quadraticCurveTo(-13, -7.5, -20, -5.2);
+            ctx.quadraticCurveTo(-12, -3.8, -4, -1.8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+            // Alt boynuz
+            ctx.beginPath();
+            ctx.moveTo(-4, 3.5);
+            ctx.quadraticCurveTo(-13, 7.5, -20, 5.2);
+            ctx.quadraticCurveTo(-12, 3.8, -4, 1.8);
+            ctx.closePath();
+            ctx.fill();
+            ctx.stroke();
+
+            // Kafatası ve burun köprüsü (koyu kızıl-altın)
+            const headGrad = ctx.createLinearGradient(-8, -5, 12, 5);
+            headGrad.addColorStop(0, '#7f1d1d');
+            headGrad.addColorStop(0.55, '#dc2626');
+            headGrad.addColorStop(1, '#fb923c');
+            ctx.fillStyle = headGrad;
+            ctx.beginPath();
+            ctx.moveTo(-7, -4.6);
+            ctx.lineTo(1, -5.3);   // kaş çıkıntısı
+            ctx.lineTo(11, -3.2);  // burun köprüsü
+            ctx.lineTo(14.5, -0.8);
+            ctx.lineTo(14.5, 0.8);
+            ctx.lineTo(11, 3.2);
+            ctx.lineTo(1, 5.3);
+            ctx.lineTo(-7, 4.6);
+            ctx.closePath();
+            ctx.fill();
+
+            // Altın detaylı burun sırtı ve çene çizgisi
+            ctx.strokeStyle = '#fde047';
+            ctx.lineWidth = 0.9;
+            ctx.beginPath();
+            ctx.moveTo(-4, 0);
+            ctx.lineTo(12, 0);
+            ctx.stroke();
+
+            // Keskin küçük dişler (hafif aralık çene kenarı)
+            ctx.fillStyle = '#fffbeb';
+            for (let tx = 4; tx <= 10; tx += 3) {
+                ctx.beginPath();
+                ctx.moveTo(tx, -2.5);
+                ctx.lineTo(tx + 1, -1.2);
+                ctx.lineTo(tx + 2, -2.5);
+                ctx.fill();
+                ctx.beginPath();
+                ctx.moveTo(tx, 2.5);
+                ctx.lineTo(tx + 1, 1.2);
+                ctx.lineTo(tx + 2, 2.5);
+                ctx.fill();
+            }
+
+            // Parlayan Kehribar / Altın Gözler
+            ctx.save();
+            ctx.shadowColor = '#fde047';
+            ctx.shadowBlur = 8;
+            ctx.fillStyle = '#fef08a';
+            ctx.beginPath();
+            ctx.ellipse(2.5, -2.7, 1.9, 1.1, -0.25, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.beginPath();
+            ctx.ellipse(2.5, 2.7, 1.9, 1.1, 0.25, 0, Math.PI * 2);
+            ctx.fill();
+            // Göz bebeği çizgisi
+            ctx.fillStyle = '#450a0a';
+            ctx.fillRect(2.7, -3.5, 0.6, 1.6);
+            ctx.fillRect(2.7, 1.9, 0.6, 1.6);
+            ctx.restore();
+
+            ctx.restore();
+
+            // 5. En Uçtaki Parlayan Kırmızı Istaka Ucu (Tip)
+            ctx.save();
+            ctx.shadowColor = '#ef4444';
+            ctx.shadowBlur = 14 + pullRatio * 8;
+            ctx.fillStyle = '#ef4444';
+            ctx.beginPath();
+            ctx.arc(0, 0, 4.4, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.fillStyle = '#fecaca';
+            ctx.beginPath();
+            ctx.arc(0.9, -0.9, 1.8, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.restore();
+
+            // Güç çekildiğinde ağızdan çıkan hafif kor
+            if (pullRatio > 0.22) {
+                ctx.fillStyle = `rgba(254, 240, 138, ${0.45 + Math.random() * 0.45})`;
+                ctx.beginPath();
+                ctx.arc(6 + Math.random() * 6, (Math.random() - 0.5) * 4, 1.6 + pullRatio * 3.2, 0, Math.PI * 2);
+                ctx.fill();
+            }
+
+            ctx.restore();
+        }
+
+        function draw() {
+            const w = canvas.width;
+            const h = canvas.height;
+            const scaleX = w / LOGICAL_WIDTH;
+            const scaleY = h / LOGICAL_HEIGHT;
+
+            ctx.save();
+            ctx.scale(scaleX, scaleY);
+
+            // Ekran sarsıntısı uygula
+            if (screenShake > 0) {
+                const sx = (Math.random() - 0.5) * screenShake * 1.8;
+                const sy = (Math.random() - 0.5) * screenShake * 1.8;
+                ctx.translate(sx, sy);
+            }
+
+            // 1. Derin Kızıl-Kırmızı Çuha
+            const feltGrad = ctx.createRadialGradient(
+                LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, 40,
+                LOGICAL_WIDTH / 2, LOGICAL_HEIGHT / 2, LOGICAL_WIDTH * 0.62
+            );
+            feltGrad.addColorStop(0, '#c81e1e');
+            feltGrad.addColorStop(0.55, '#8f1111');
+            feltGrad.addColorStop(1, '#4c0505');
+            ctx.fillStyle = feltGrad;
+            ctx.fillRect(0, 0, LOGICAL_WIDTH, LOGICAL_HEIGHT);
+
+            // 2. Kırmızı-Turuncu Amblemler
+            drawEmblems();
+
+            // 3. Başlangıç çizgisi (altın-turuncu yarı saydam)
+            ctx.strokeStyle = 'rgba(253, 186, 116, 0.22)';
+            ctx.lineWidth = 1.6;
+            ctx.beginPath();
+            ctx.moveTo(250, 0);
+            ctx.lineTo(250, LOGICAL_HEIGHT);
+            ctx.stroke();
+
+            // 4. Dönen Ateş Girdabı Delikler
+            for (const p of pockets) {
+                ctx.save();
+                ctx.translate(p.x, p.y);
+                ctx.rotate(time * 2.2);
+
+                const pGrad = ctx.createRadialGradient(0, 0, 4, 0, 0, p.r + 6);
+                pGrad.addColorStop(0, '#040101');
+                pGrad.addColorStop(0.62, '#1f0302');
+                pGrad.addColorStop(0.85, '#ea580c');
+                pGrad.addColorStop(1, 'rgba(254, 215, 170, 0)');
+                ctx.fillStyle = pGrad;
+                ctx.beginPath();
+                ctx.arc(0, 0, p.r + 6, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.strokeStyle = 'rgba(251, 146, 60, 0.6)';
+                ctx.lineWidth = 2;
+                ctx.setLineDash([8, 8]);
+                ctx.beginPath();
+                ctx.arc(0, 0, p.r - 1, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 5. Topların Ateşli Hız İzleri (Motion Trails)
+            for (const b of balls) {
+                if (b.pocketed || b.trail.length < 2) continue;
+                for (let i = 0; i < b.trail.length - 1; i++) {
+                    const ratio = i / b.trail.length;
+                    ctx.fillStyle = b.id === 0
+                        ? `rgba(254, 240, 138, ${ratio * 0.4})`
+                        : `rgba(249, 115, 22, ${ratio * 0.45})`;
+                    ctx.beginPath();
+                    ctx.arc(b.trail[i].x, b.trail[i].y, BALL_RADIUS * ratio * 0.85, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+            }
+
+            // 6. Toplar
+            for (const b of balls) {
+                if (b.pocketed) continue;
+
+                // Gölge
+                ctx.fillStyle = 'rgba(0, 0, 0, 0.48)';
+                ctx.beginPath();
+                ctx.arc(b.x + 3, b.y + 4, BALL_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+
+                ctx.save();
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, BALL_RADIUS, 0, Math.PI * 2);
+                ctx.clip();
+
+                if (b.stripe) {
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.fillRect(b.x - BALL_RADIUS, b.y - BALL_RADIUS, BALL_RADIUS * 2, BALL_RADIUS * 2);
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x - BALL_RADIUS, b.y - BALL_RADIUS * 0.56, BALL_RADIUS * 2, BALL_RADIUS * 1.12);
+                } else {
+                    ctx.fillStyle = b.color;
+                    ctx.fillRect(b.x - BALL_RADIUS, b.y - BALL_RADIUS, BALL_RADIUS * 2, BALL_RADIUS * 2);
+                }
+
+                // 3D Parlaklık
+                const shine = ctx.createRadialGradient(
+                    b.x - BALL_RADIUS * 0.35, b.y - BALL_RADIUS * 0.35, 1,
+                    b.x, b.y, BALL_RADIUS
+                );
+                shine.addColorStop(0, 'rgba(255, 255, 255, 0.72)');
+                shine.addColorStop(0.45, 'rgba(255, 255, 255, 0.1)');
+                shine.addColorStop(1, 'rgba(0, 0, 0, 0.45)');
+                ctx.fillStyle = shine;
+                ctx.beginPath();
+                ctx.arc(b.x, b.y, BALL_RADIUS, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+
+                // Numara
+                if (b.id !== 0) {
+                    ctx.fillStyle = '#fffbeb';
+                    ctx.beginPath();
+                    ctx.arc(b.x, b.y, BALL_RADIUS * 0.48, 0, Math.PI * 2);
+                    ctx.fill();
+
+                    ctx.fillStyle = '#0f172a';
+                    ctx.font = '900 8.5px Inter, sans-serif';
+                    ctx.textAlign = 'center';
+                    ctx.textBaseline = 'middle';
+                    ctx.fillText(b.id, b.x, b.y + 0.5);
+                }
+            }
+
+            // 7. Faul sonrası beyaz top yerleştirme halkası
+            if (isPlacingCueBall && !isMoving && !gameOver) {
+                const cue = getCueBall();
+                ctx.strokeStyle = '#fde047';
+                ctx.setLineDash([5, 5]);
+                ctx.lineWidth = 2.5;
+                ctx.beginPath();
+                ctx.arc(cue.x, cue.y, BALL_RADIUS + 7 + Math.sin(time * 8) * 2, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.setLineDash([]);
+            }
+
+            // 8. Nişan Çizgisi ve Ejderhalı Istaka
+            if (isDragging && !isMoving && !isPlacingCueBall && !gameOver) {
+                const cue = getCueBall();
+                const dx = dragStart.x - dragCurrent.x;
+                const dy = dragStart.y - dragCurrent.y;
+                const dist = Math.min(MAX_PULL_DISTANCE, Math.hypot(dx, dy));
+
+                if (dist > 6) {
+                    const angle = Math.atan2(dy, dx);
+                    const pullRatio = dist / MAX_PULL_DISTANCE;
+                    const nx = Math.cos(angle);
+                    const ny = Math.sin(angle);
+
+                    // Parlayan kırmızı-turuncu hareketli nişan çizgisi
+                    ctx.save();
+                    ctx.strokeStyle = 'rgba(253, 224, 71, 0.85)';
+                    ctx.shadowColor = '#f97316';
+                    ctx.shadowBlur = 10;
+                    ctx.lineWidth = 2.2;
+                    ctx.setLineDash([8, 8]);
+                    ctx.lineDashOffset = -time * 45;
+                    ctx.beginPath();
+                    ctx.moveTo(cue.x, cue.y);
+                    ctx.lineTo(cue.x + nx * 300, cue.y + ny * 300);
+                    ctx.stroke();
+                    ctx.setLineDash([]);
+                    ctx.restore();
+
+                    drawDragonCue(cue, angle, pullRatio);
+                }
+            }
+
+            // 9. Ejderhanın Ağzından Fırlayan Yumurtalar
+            for (const egg of dragonEggs) {
+                // İz
+                for (let i = 0; i < egg.trail.length; i++) {
+                    const ratio = i / egg.trail.length;
+                    ctx.fillStyle = `rgba(249, 115, 22, ${ratio * 0.6})`;
+                    ctx.beginPath();
+                    ctx.arc(egg.trail[i].x, egg.trail[i].y, 6 * ratio, 0, Math.PI * 2);
+                    ctx.fill();
+                }
+                // Yumurta Gövdesi
+                ctx.save();
+                ctx.translate(egg.x, egg.y);
+                ctx.rotate(egg.spin);
+                ctx.shadowColor = '#fde047';
+                ctx.shadowBlur = 20;
+                const eGrad = ctx.createRadialGradient(-2, -3, 1, 0, 0, 12);
+                eGrad.addColorStop(0, '#fef08a');
+                eGrad.addColorStop(0.5, '#f97316');
+                eGrad.addColorStop(1, '#991b1b');
+                ctx.fillStyle = eGrad;
+                ctx.beginPath();
+                ctx.ellipse(0, 0, 9.5, 13, 0, 0, Math.PI * 2);
+                ctx.fill();
+                // Yumurta çatlak/alev deseni
+                ctx.strokeStyle = '#fef08a';
+                ctx.lineWidth = 1.5;
+                ctx.beginPath();
+                ctx.moveTo(-4, -5);
+                ctx.lineTo(1, 0);
+                ctx.lineTo(-3, 5);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 10. Şok Dalgaları (Shockwaves)
+            for (const s of shockwaves) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, s.life);
+                ctx.strokeStyle = s.color;
+                ctx.shadowColor = s.color;
+                ctx.shadowBlur = 14;
+                ctx.lineWidth = s.lineWidth * s.life;
+                ctx.beginPath();
+                ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+                ctx.stroke();
+                ctx.restore();
+            }
+
+            // 11. Ateş ve Kıvılcım Parçacıkları
+            for (const p of particles) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, p.life);
+                ctx.fillStyle = p.color;
+                ctx.shadowColor = p.color;
+                ctx.shadowBlur = 10;
+                ctx.beginPath();
+                ctx.arc(p.x, p.y, p.r * p.life, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 11.5. Delikten Yükselen Parlak Işık Sütunları (Light Beams)
+            for (const beam of pocketBeams) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, beam.life);
+                const w = beam.width * (0.65 + 0.55 * beam.life);
+                const h = beam.height * (0.7 + 0.4 * (1 - beam.life));
+
+                // Dikey yukarı yükselen ışık hüzmesi
+                const bGrad = ctx.createLinearGradient(beam.x, beam.y, beam.x, beam.y - h);
+                bGrad.addColorStop(0, '#fffbeb');
+                bGrad.addColorStop(0.2, beam.color);
+                bGrad.addColorStop(0.65, 'rgba(249, 115, 22, 0.5)');
+                bGrad.addColorStop(1, 'rgba(239, 68, 68, 0)');
+                ctx.fillStyle = bGrad;
+                ctx.shadowColor = beam.color;
+                ctx.shadowBlur = 24;
+                ctx.beginPath();
+                ctx.moveTo(beam.x - w * 0.45, beam.y);
+                ctx.lineTo(beam.x - w * 0.9, beam.y - h);
+                ctx.lineTo(beam.x + w * 0.9, beam.y - h);
+                ctx.lineTo(beam.x + w * 0.45, beam.y);
+                ctx.closePath();
+                ctx.fill();
+
+                // Delik tabanında kor parlama küresi
+                const coreGrad = ctx.createRadialGradient(beam.x, beam.y, 2, beam.x, beam.y, w * 0.85);
+                coreGrad.addColorStop(0, '#ffffff');
+                coreGrad.addColorStop(0.4, beam.color);
+                coreGrad.addColorStop(1, 'rgba(234, 88, 12, 0)');
+                ctx.fillStyle = coreGrad;
+                ctx.beginPath();
+                ctx.arc(beam.x, beam.y, w * 0.85, 0, Math.PI * 2);
+                ctx.fill();
+                ctx.restore();
+            }
+
+            // 12. Büyük Animasyonlu Metin Efektleri ("MÜTHİŞ!", "ATEŞ!", "GİRDİ!")
+            for (const ft of floatingTexts) {
+                ctx.save();
+                ctx.globalAlpha = Math.max(0, ft.life);
+                ctx.translate(ft.x, ft.y);
+                ctx.scale(ft.scale, ft.scale);
+                ctx.font = '900 28px Inter, sans-serif';
+                ctx.textAlign = 'center';
+                ctx.textBaseline = 'middle';
+                ctx.shadowColor = '#ea580c';
+                ctx.shadowBlur = 18;
+                ctx.strokeStyle = '#450a0a';
+                ctx.lineWidth = 4;
+                ctx.strokeText(ft.text, 0, 0);
+                ctx.fillStyle = ft.color;
+                ctx.fillText(ft.text, 0, 0);
+                ctx.restore();
+            }
+
+            ctx.restore();
+        }
+
+        function gameLoop() {
+            time += 0.016;
+            updateAndDrawBg();
+            updatePhysics();
+            updateEffects();
+            draw();
+            requestAnimationFrame(gameLoop);
+        }
+
+        function getLogicalPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : (e.changedTouches ? e.changedTouches[0].clientX : e.clientX);
+            const clientY = e.touches ? e.touches[0].clientY : (e.changedTouches ? e.changedTouches[0].clientY : e.clientY);
+            return {
+                x: ((clientX - rect.left) / rect.width) * LOGICAL_WIDTH,
+                y: ((clientY - rect.top) / rect.height) * LOGICAL_HEIGHT
+            };
+        }
+
+        function isValidCuePlacement(x, y) {
+            if (x < BALL_RADIUS + 4 || x > LOGICAL_WIDTH - BALL_RADIUS - 4) return false;
+            if (y < BALL_RADIUS + 4 || y > LOGICAL_HEIGHT - BALL_RADIUS - 4) return false;
+            for (const b of balls) {
+                if (b.id === 0 || b.pocketed) continue;
+                if (Math.hypot(x - b.x, y - b.y) < BALL_RADIUS * 2.1) return false;
+            }
+            return true;
+        }
+
+        function handlePointerDown(e) {
+            if (isMoving || gameOver) return;
+            const pos = getLogicalPos(e);
+
+            if (isPlacingCueBall) {
+                if (isValidCuePlacement(pos.x, pos.y)) {
+                    const cue = getCueBall();
+                    cue.x = pos.x;
+                    cue.y = pos.y;
+                    isPlacingCueBall = false;
+                    statusToast.classList.add('hidden');
+                    updateUI();
+                } else {
+                    showToast('Buraya yerleştirilemez, boş bir alan seçin.', 1500);
+                }
+                return;
+            }
+
+            const cue = getCueBall();
+            if (Math.hypot(pos.x - cue.x, pos.y - cue.y) < BALL_RADIUS * 6.5) {
+                isDragging = true;
+                dragStart = { x: cue.x, y: cue.y };
+                dragCurrent = pos;
+            }
+        }
+
+        function handlePointerMove(e) {
+            const pos = getLogicalPos(e);
+            if (isPlacingCueBall && !isMoving && !gameOver) {
+                const cue = getCueBall();
+                if (isValidCuePlacement(pos.x, pos.y)) {
+                    cue.x = pos.x;
+                    cue.y = pos.y;
+                }
+                return;
+            }
+
+            if (isDragging) {
+                e.preventDefault();
+                dragCurrent = pos;
+                const dx = dragStart.x - dragCurrent.x;
+                const dy = dragStart.y - dragCurrent.y;
+                const dist = Math.min(MAX_PULL_DISTANCE, Math.hypot(dx, dy));
+                powerBarFill.style.width = `${Math.round((dist / MAX_PULL_DISTANCE) * 100)}%`;
+            }
+        }
+
+        function handlePointerUp() {
+            if (!isDragging) return;
+            isDragging = false;
+            powerBarFill.style.width = '0%';
+
+            const dx = dragStart.x - dragCurrent.x;
+            const dy = dragStart.y - dragCurrent.y;
+            const dist = Math.min(MAX_PULL_DISTANCE, Math.hypot(dx, dy));
+
+            if (dist > 8) {
+                const angle = Math.atan2(dy, dx);
+                const power = (dist / MAX_PULL_DISTANCE) * MAX_SHOT_SPEED;
+                const cue = getCueBall();
+
+                // Vuruş anında ejderhanın ağzından yumurta fırlat
+                const eggStartX = cue.x - Math.cos(angle) * (BALL_RADIUS + 18);
+                const eggStartY = cue.y - Math.sin(angle) * (BALL_RADIUS + 18);
+                spawnDragonEgg(eggStartX, eggStartY, angle, power);
+
+                cue.vx = Math.cos(angle) * power;
+                cue.vy = Math.sin(angle) * power;
+                isMoving = true;
+                ballsPocketedThisTurn = [];
+                playSound('hit', Math.min(1, power / MAX_SHOT_SPEED));
+                spawnShockwave(cue.x, cue.y, 44, '#fde047', 4);
+                screenShake = Math.max(screenShake, 4.5);
+            }
+        }
+
+        canvas.addEventListener('mousedown', handlePointerDown);
+        window.addEventListener('mousemove', handlePointerMove);
+        window.addEventListener('mouseup', handlePointerUp);
+        canvas.addEventListener('touchstart', handlePointerDown, { passive: false });
+        window.addEventListener('touchmove', handlePointerMove, { passive: false });
+        window.addEventListener('touchend', handlePointerUp);
+
+        modeToggleBtn.addEventListener('click', () => {
+            gameMode = gameMode === '2p' ? '1p' : '2p';
+            modeToggleBtn.textContent = gameMode === '2p' ? '2 Oyunculu' : '1 Oyunculu';
+            initGame();
+            showToast(gameMode === '2p' ? '2 Oyunculu mod açıldı' : 'Tek oyunculu mod açıldı');
+        });
+
+        soundToggleBtn.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundIconOn.classList.toggle('hidden', !soundEnabled);
+            soundIconOff.classList.toggle('hidden', soundEnabled);
+        });
+
+        restartBtn.addEventListener('click', initGame);
+        modalRestartBtn.addEventListener('click', initGame);
+        window.addEventListener('resize', resizeCanvas);
+
+        window.onload = () => {
+            resizeCanvas();
+            initGame();
+            gameLoop();
+        };
+    </script>
+</body>
+</html>
